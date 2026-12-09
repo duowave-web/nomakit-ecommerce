@@ -131,7 +131,7 @@ function productCard(p) {
   return `
   <article class="card">
     <a href="producto.html?id=${p.id}" class="card__img" aria-label="${p.name}">
-      <span class="card__icon">${icon}</span>
+      ${p.img ? `<img src="${p.img}-sm.webp" srcset="${p.img}-sm.webp 400w, ${p.img}.webp 800w" sizes="(min-width:960px) 280px, 50vw" alt="${p.name}" loading="lazy">` : `<span class="card__icon">${icon}</span>`}
       <div class="card__tags">${p.tags.map((t) => `<span class="${tagClass(t)}">${t}</span>`).join("")}</div>
     </a>
     <div class="card__body">
@@ -237,7 +237,7 @@ function renderProduct() {
   document.title = `${p.name} · NOMAKIT`;
   $("#crumbs").innerHTML = `<a href="index.html">Inicio</a> / ${c ? `<a href="categoria.html?c=${c.slug}">${c.name}</a> / ` : ""}${s ? `<a href="categoria.html?c=${c.slug}&s=${s.slug}">${s.name}</a> / ` : ""}${p.name}`;
   $("#pdp").innerHTML = `
-    <div class="pdp__gallery"><div class="pdp__main">${c ? c.icon : "🎒"}</div>
+    <div class="pdp__gallery"><div class="pdp__main">${p.img ? `<img src="${p.img}.webp" alt="${p.name}">` : (c ? c.icon : "🎒")}</div>
       <div class="pdp__thumbs"><span>Foto</span><span>Foto</span><span>Vídeo</span><span>En la furgo</span></div></div>
     <div class="pdp__info">
       <div class="card__tags">${p.tags.map((t) => `<span class="${tagClass(t)}">${t}</span>`).join("")}</div>
