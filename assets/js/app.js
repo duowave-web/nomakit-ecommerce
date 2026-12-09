@@ -45,7 +45,7 @@ function renderHeader() {
           <a class="mega__topcard" href="producto.html?id=${p.id}">
             <span class="mega__rank">${i + 1}</span>
             ${p.img ? `<img src="${p.img}-sm.webp" alt="" loading="lazy">` : `<span class="mega__noimg">${catBySlug(p.cat).icon}</span>`}
-            <strong>${p.name}</strong><em>★ ${p.rating.toString().replace(".", ",")} · ${eur(p.price)}</em>
+            <strong>${p.name}</strong>${p.desc ? `<span class="mega__desc">${p.desc}</span>` : ""}<em>★ ${p.rating.toString().replace(".", ",")} · ${eur(p.price)}</em>
           </a>`).join("")}</div>
       </div></div>
     </li>`;
@@ -166,6 +166,7 @@ function productCard(p) {
     </a>
     <div class="card__body">
       <a href="producto.html?id=${p.id}" class="card__name">${p.name}</a>
+      ${p.desc ? `<p class="card__desc">${p.desc}</p>` : ""}
       <div class="card__rating">★ ${p.rating.toString().replace(".", ",")} <span>(${p.reviews})</span></div>
       <div class="card__price">${eur(p.price)} ${p.oldPrice ? `<s>${eur(p.oldPrice)}</s>` : ""}</div>
     </div>
