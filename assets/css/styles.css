@@ -172,6 +172,11 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;margin:0 0 
 .sw:hover{outline-color:var(--muted)}
 .sw.is-active{outline:2px solid var(--ink)}
 .pdp__ship{list-style:none;padding:0;font-size:14px;color:var(--muted)}
+.pdp__short{font-size:17px;line-height:1.5}
+.pdp__specs{list-style:none;padding:0;margin:8px 0 0}
+.pdp__specs li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.pdp__specs span{color:var(--muted)}
+.pdp__info details p{line-height:1.6}
 .pdp__info details{border-top:1px solid var(--line);padding:10px 0}
 .pdp__info summary{font-weight:600;cursor:pointer}
 

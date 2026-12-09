@@ -274,12 +274,13 @@ function renderProduct() {
       <h1>${p.name}</h1>
       <div class="card__rating">★ ${p.rating.toString().replace(".", ",")} <span>(${p.reviews} opiniones)</span></div>
       <div class="pdp__price">${eur(p.price)} ${p.oldPrice ? `<s>${eur(p.oldPrice)}</s>` : ""}</div>
-      <p class="pdp__short">[Descripción corta orientada a beneficios: qué problema resuelve en la furgo.]</p>
+      <p class="pdp__short">${p.desc || "[Descripción corta orientada a beneficios: qué problema resuelve en la furgo.]"}</p>
       ${p.colors ? `<div class="pdp__variants"><span>Color: <strong id="color-name">${p.colors[0]}</strong></span>
         <div class="pdp__swatches">${p.colors.map((col, i) => `<button type="button" class="sw ${i === 0 ? "is-active" : ""}" style="background:${COLORS[col]}" data-color="${col}" aria-label="${col}" aria-pressed="${i === 0}"></button>`).join("")}</div></div>` : ""}
       <button class="btn btn--block">Añadir al carrito</button>
-      <ul class="pdp__ship"><li>🚚 Envío 24/48 h · gratis desde 49 €</li><li>↩️ 30 días de devolución</li><li>📐 Medidas plegado: [__ × __ cm] · Peso: [__ kg]</li></ul>
-      <details open><summary>Descripción y detalles</summary><p>[Descripción larga: materiales, uso, medidas abierto/plegado, compatibilidad.]</p></details>
+      <ul class="pdp__ship"><li>🚚 Envío 24/48 h · gratis desde 49 €</li><li>↩️ 30 días de devolución</li>${p.specs ? "" : "<li>📐 Medidas plegado: [__ × __ cm] · Peso: [__ kg]</li>"}</ul>
+      <details open><summary>Descripción</summary><p>${p.long || "[Descripción larga: materiales, uso, medidas abierto/plegado, compatibilidad.]"}</p></details>
+      ${p.specs ? `<details open><summary>Medidas y características</summary><ul class="pdp__specs">${p.specs.map((x) => { const [k, ...v] = x.split(": "); return v.length ? `<li><span>${k}</span><strong>${v.join(": ")}</strong></li>` : `<li><span>${x}</span></li>`; }).join("")}</ul></details>` : ""}
       <details><summary>Envíos y devoluciones</summary><p>[Resumen de la política.]</p></details>
     </div>`;
   // Selector de color: marca la variante elegida y cambia la foto si existe una para ese color
