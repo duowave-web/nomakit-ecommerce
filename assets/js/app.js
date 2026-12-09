@@ -1,0 +1,281 @@
+/* =========================================================
+   NOMAKIT · Lógica común (cabecera, menú, footer y páginas)
+   ========================================================= */
+
+const qs = new URLSearchParams(location.search);
+const $ = (s, el = document) => el.querySelector(s);
+const eur = (n) => n.toLocaleString("es-ES", { style: "currency", currency: "EUR" });
+const catBySlug = (s) => CATEGORIES.find((c) => c.slug === s);
+const colBySlug = (s) => COLLECTIONS.find((c) => c.slug === s);
+const tagClass = (t) => "tag tag--" + t.toLowerCase().replace(/\s+/g, "-");
+
+/* ---------- Cabecera + mega menú ---------- */
+function renderHeader() {
+  const currentCat = qs.get("c");
+  const megaCols = CATEGORIES.map(
+    (c) => `
+    <div class="mega__col">
+      <a class="mega__head" href="categoria.html?c=${c.slug}">${c.icon} ${c.name}</a>
+      <ul>${c.subs.map((s) => `<li><a href="categoria.html?c=${c.slug}&s=${s.slug}">${s.name}</a></li>`).join("")}</ul>
+      <a class="mega__all" href="categoria.html?c=${c.slug}">Ver todo →</a>
+    </div>`
+  ).join("");
+
+  const navItems = CATEGORIES.map(
+    (c) => `<li><a class="${c.slug === currentCat ? "is-current" : ""}" href="categoria.html?c=${c.slug}">${c.short}</a></li>`
+  ).join("");
+
+  const drawerCats = CATEGORIES.map(
+    (c) => `
+    <details class="drawer__cat" ${c.slug === currentCat ? "open" : ""}>
+      <summary><span>${c.icon}</span> ${c.name}</summary>
+      <a class="drawer__all" href="categoria.html?c=${c.slug}">Ver todo ${c.short.toLowerCase()}</a>
+      ${c.subs.map((s) => `<a href="categoria.html?c=${c.slug}&s=${s.slug}">${s.name}</a>`).join("")}
+    </details>`
+  ).join("");
+
+  $("#site-header").innerHTML = `
+  <div class="topbar">Envío gratis desde 49 € · Devoluciones 30 días · Atención por WhatsApp</div>
+  <header class="header">
+    <div class="header__row container">
+      <button class="icon-btn header__burger" aria-label="Abrir menú" id="open-drawer">☰</button>
+      <a class="logo" href="index.html">NOMA<span>KIT</span></a>
+      <form class="search" action="categoria.html" role="search">
+        <input type="search" name="q" placeholder="Busca: ducha portátil, mesa plegable…" aria-label="Buscar productos">
+        <button aria-label="Buscar">🔍</button>
+      </form>
+      <nav class="header__icons" aria-label="Cuenta">
+        <a class="icon-btn" href="info.html?p=cuenta" aria-label="Mi cuenta">👤</a>
+        <a class="icon-btn" href="info.html?p=favoritos" aria-label="Favoritos">♡</a>
+        <a class="icon-btn cart" href="info.html?p=carrito" aria-label="Carrito">🛒<span>0</span></a>
+      </nav>
+    </div>
+    <nav class="mainnav" aria-label="Categorías">
+      <ul class="container mainnav__list">
+        <li class="has-mega"><a href="#" class="mainnav__shop">Tienda ▾</a>
+          <div class="mega"><div class="container mega__grid">${megaCols}</div></div>
+        </li>
+        ${navItems}
+        <li><a class="mainnav__accent ${qs.get("col") === "kits" ? "is-current" : ""}" href="categoria.html?col=kits">Kits</a></li>
+        <li><a class="mainnav__sale ${qs.get("col") === "ofertas" ? "is-current" : ""}" href="categoria.html?col=ofertas">Ofertas</a></li>
+        <li class="mainnav__right"><a href="info.html?p=blog">Guías y blog</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__panel">
+      <div class="drawer__top"><a class="logo" href="index.html">NOMA<span>KIT</span></a><button class="icon-btn" id="close-drawer" aria-label="Cerrar">✕</button></div>
+      <p class="drawer__label">Categorías</p>
+      ${drawerCats}
+      <p class="drawer__label">Colecciones</p>
+      ${COLLECTIONS.map((c) => `<a class="drawer__link" href="categoria.html?col=${c.slug}">${c.name}</a>`).join("")}
+      <p class="drawer__label">Más</p>
+      <a class="drawer__link" href="info.html?p=nosotros">Nuestra historia</a>
+      <a class="drawer__link" href="info.html?p=blog">Guías y blog</a>
+      <a class="drawer__link" href="info.html?p=contacto">Atención al cliente</a>
+    </div>
+  </div>`;
+
+  const drawer = $("#drawer");
+  $("#open-drawer").onclick = () => drawer.classList.add("is-open");
+  $("#close-drawer").onclick = () => drawer.classList.remove("is-open");
+  drawer.onclick = (e) => e.target === drawer && drawer.classList.remove("is-open");
+
+  // Mega menú con retardo de 300 ms (evita parpadeos al pasar el ratón)
+  const li = $(".has-mega");
+  let t;
+  li.addEventListener("mouseenter", () => { clearTimeout(t); t = setTimeout(() => li.classList.add("is-open"), 150); });
+  li.addEventListener("mouseleave", () => { clearTimeout(t); t = setTimeout(() => li.classList.remove("is-open"), 300); });
+  $(".mainnav__shop").addEventListener("click", (e) => { e.preventDefault(); li.classList.toggle("is-open"); });
+}
+
+/* ---------- Footer completo ---------- */
+function renderFooter() {
+  $("#site-footer").innerHTML = `
+  <section class="trust container">
+    <div><strong>🚚 Envío 24/48 h</strong><span>Gratis desde 49 € en península</span></div>
+    <div><strong>↩️ 30 días</strong><span>Devolución sin preguntas</span></div>
+    <div><strong>🔒 Pago seguro</strong><span>Tarjeta, Bizum, PayPal</span></div>
+    <div><strong>⭐ 4,7/5</strong><span>+2.000 opiniones verificadas</span></div>
+  </section>
+  <section class="newsletter">
+    <div class="container newsletter__inner">
+      <div><h3>Únete a la ruta</h3><p>Guías de vida en furgo, rutas y un 10 % en tu primer pedido.</p></div>
+      <form onsubmit="event.preventDefault()"><input type="email" placeholder="tu@email.com" aria-label="Email"><button class="btn">Suscribirme</button></form>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div><a class="logo logo--light" href="index.html">NOMA<span>KIT</span></a><p>${BRAND.propuesta}</p><p class="social">Instagram · TikTok · YouTube · Pinterest</p></div>
+      <div><h4>Tienda</h4>${CATEGORIES.map((c) => `<a href="categoria.html?c=${c.slug}">${c.name}</a>`).join("")}</div>
+      <div><h4>Ayuda</h4>
+        <a href="info.html?p=envios">Envíos</a><a href="info.html?p=devoluciones">Devoluciones</a>
+        <a href="info.html?p=faq">Preguntas frecuentes</a><a href="info.html?p=contacto">Atención al cliente</a></div>
+      <div><h4>NOMAKIT</h4>
+        <a href="info.html?p=nosotros">Nuestra historia</a><a href="info.html?p=blog">Guías de compra y blog</a>
+        <a href="info.html?p=fidelizacion">Club Nómada</a><a href="investigacion.html">Investigación (tarea)</a></div>
+    </div>
+    <div class="container footer__legal">
+      <span>© 2026 NOMAKIT · Proyecto académico (marca ficticia)</span>
+      <span><a href="info.html?p=privacidad">Privacidad</a> · <a href="info.html?p=cookies">Cookies</a> · <a href="info.html?p=aviso-legal">Aviso legal</a></span>
+    </div>
+  </footer>`;
+}
+
+/* ---------- Tarjeta de producto ---------- */
+function productCard(p) {
+  const c = catBySlug(p.cat);
+  const icon = c ? c.icon : "🎒";
+  return `
+  <article class="card">
+    <a href="producto.html?id=${p.id}" class="card__img" aria-label="${p.name}">
+      <span class="card__icon">${icon}</span>
+      <div class="card__tags">${p.tags.map((t) => `<span class="${tagClass(t)}">${t}</span>`).join("")}</div>
+    </a>
+    <div class="card__body">
+      <a href="producto.html?id=${p.id}" class="card__name">${p.name}</a>
+      <div class="card__rating">★ ${p.rating.toString().replace(".", ",")} <span>(${p.reviews})</span></div>
+      <div class="card__price">${eur(p.price)} ${p.oldPrice ? `<s>${eur(p.oldPrice)}</s>` : ""}</div>
+    </div>
+  </article>`;
+}
+
+/* ---------- HOME ---------- */
+function renderHome() {
+  $("#home-cats").innerHTML = CATEGORIES.map(
+    (c) => `
+    <a class="cat-tile" href="categoria.html?c=${c.slug}">
+      <span class="cat-tile__icon">${c.icon}</span>
+      <strong>${c.name}</strong>
+      <span>${c.subs.length} subcategorías</span>
+    </a>`
+  ).join("");
+  $("#home-top").innerHTML = PRODUCTS.filter((p) => p.tags.includes("Top Seller")).slice(0, 4).map(productCard).join("");
+  $("#home-new").innerHTML = PRODUCTS.filter((p) => p.tags.includes("Nuevo")).slice(0, 4).map(productCard).join("");
+}
+
+/* ---------- PLP / Categoría ---------- */
+function renderCategory() {
+  const c = catBySlug(qs.get("c"));
+  const col = colBySlug(qs.get("col"));
+  const sub = qs.get("s");
+  const q = (qs.get("q") || "").trim().toLowerCase();
+
+  let title, intro, list, filterKeys, crumbs;
+  if (c) {
+    const subObj = c.subs.find((s) => s.slug === sub);
+    title = subObj ? subObj.name : c.name;
+    intro = c.seo;
+    list = PRODUCTS.filter((p) => p.cat === c.slug && (!subObj || p.sub === subObj.slug));
+    filterKeys = c.filters;
+    crumbs = [`<a href="categoria.html?c=${c.slug}">${c.name}</a>`].concat(subObj ? [subObj.name] : []);
+    document.title = `${title} · NOMAKIT`;
+
+    // Subcategorías como contenido principal (arriba del todo)
+    $("#subcats").innerHTML = c.subs
+      .map(
+        (s) => `<a class="chip ${s.slug === sub ? "is-current" : ""}" href="categoria.html?c=${c.slug}&s=${s.slug}">
+          <span class="chip__thumb">${c.icon}</span>${s.name}</a>`
+      )
+      .join("");
+  } else if (col) {
+    title = col.name;
+    intro = "Selección transversal de productos de todas las categorías.";
+    list = PRODUCTS.filter((p) => p.tags.includes(col.tag) || (col.slug === "kits" && p.cat === "kits") || (col.slug === "ofertas" && p.oldPrice));
+    filterKeys = ["precio", "peso", "compatibilidad"];
+    crumbs = [col.name];
+    $("#subcats").innerHTML = CATEGORIES.map((k) => `<a class="chip" href="categoria.html?c=${k.slug}"><span class="chip__thumb">${k.icon}</span>${k.name}</a>`).join("");
+  } else {
+    title = q ? `Resultados para “${qs.get("q")}”` : "Todos los productos";
+    intro = q ? "Resultados del buscador (demo)." : "Todo el catálogo NOMAKIT.";
+    list = PRODUCTS.filter((p) => !q || p.name.toLowerCase().includes(q));
+    filterKeys = ["precio", "peso", "compatibilidad"];
+    crumbs = [title];
+    $("#subcats").innerHTML = CATEGORIES.map((k) => `<a class="chip" href="categoria.html?c=${k.slug}"><span class="chip__thumb">${k.icon}</span>${k.name}</a>`).join("");
+  }
+
+  $("#crumbs").innerHTML = `<a href="index.html">Inicio</a> / ${crumbs.join(" / ")}`;
+  $("#plp-title").textContent = title;
+  $("#plp-intro").textContent = intro;
+  $("#plp-count").textContent = `${list.length} productos`;
+  $("#plp-sort").innerHTML = SORTS.map((s) => `<option>${s}</option>`).join("");
+
+  $("#filters").innerHTML =
+    filterKeys
+      .map((k) => {
+        const f = FILTERS[k];
+        return `<details class="filter" open><summary>${f.name}</summary>
+          ${f.options.map((o) => `<label><input type="checkbox"> ${o}</label>`).join("")}</details>`;
+      })
+      .join("") +
+    `<details class="filter" open><summary>Valoración</summary><label><input type="checkbox"> ★ 4 o más</label></details>
+     <details class="filter"><summary>Disponibilidad</summary><label><input type="checkbox"> En stock</label><label><input type="checkbox"> Envío 24 h</label></details>`;
+
+  $("#grid").innerHTML = list.length ? list.map(productCard).join("") : `<p class="empty">Aún no hay productos en esta sección (estructura en construcción).</p>`;
+
+  // Bloque SEO al final de la categoría
+  $("#plp-seo").innerHTML = c
+    ? `<h2>Guía rápida: cómo elegir ${c.name.toLowerCase()} para tu furgo</h2>
+       <p>${c.desc} Antes de comprar, mide el hueco disponible, revisa el peso total que añadirás al vehículo y comprueba la compatibilidad con tu modelo de furgoneta. Usa los filtros de <em>medidas plegado</em> y <em>compatible con</em> para acotar.</p>
+       <p><a href="info.html?p=blog">Leer la guía completa →</a></p>`
+    : "";
+
+  // Filtros móviles
+  $("#open-filters").onclick = () => $(".plp__aside").classList.add("is-open");
+  $("#close-filters").onclick = () => $(".plp__aside").classList.remove("is-open");
+}
+
+/* ---------- PDP (esqueleto) ---------- */
+function renderProduct() {
+  const p = PRODUCTS.find((x) => x.id === +qs.get("id")) || PRODUCTS[0];
+  const c = catBySlug(p.cat);
+  const s = c && c.subs.find((x) => x.slug === p.sub);
+  document.title = `${p.name} · NOMAKIT`;
+  $("#crumbs").innerHTML = `<a href="index.html">Inicio</a> / ${c ? `<a href="categoria.html?c=${c.slug}">${c.name}</a> / ` : ""}${s ? `<a href="categoria.html?c=${c.slug}&s=${s.slug}">${s.name}</a> / ` : ""}${p.name}`;
+  $("#pdp").innerHTML = `
+    <div class="pdp__gallery"><div class="pdp__main">${c ? c.icon : "🎒"}</div>
+      <div class="pdp__thumbs"><span>Foto</span><span>Foto</span><span>Vídeo</span><span>En la furgo</span></div></div>
+    <div class="pdp__info">
+      <div class="card__tags">${p.tags.map((t) => `<span class="${tagClass(t)}">${t}</span>`).join("")}</div>
+      <h1>${p.name}</h1>
+      <div class="card__rating">★ ${p.rating.toString().replace(".", ",")} <span>(${p.reviews} opiniones)</span></div>
+      <div class="pdp__price">${eur(p.price)} ${p.oldPrice ? `<s>${eur(p.oldPrice)}</s>` : ""}</div>
+      <p class="pdp__short">[Descripción corta orientada a beneficios: qué problema resuelve en la furgo.]</p>
+      <div class="pdp__variants"><span>Color:</span><button class="sw sw--sand"></button><button class="sw sw--green"></button><button class="sw sw--black"></button></div>
+      <button class="btn btn--block">Añadir al carrito</button>
+      <ul class="pdp__ship"><li>🚚 Envío 24/48 h · gratis desde 49 €</li><li>↩️ 30 días de devolución</li><li>📐 Medidas plegado: [__ × __ cm] · Peso: [__ kg]</li></ul>
+      <details open><summary>Descripción y detalles</summary><p>[Descripción larga: materiales, uso, medidas abierto/plegado, compatibilidad.]</p></details>
+      <details><summary>Envíos y devoluciones</summary><p>[Resumen de la política.]</p></details>
+    </div>`;
+  $("#related").innerHTML = PRODUCTS.filter((x) => x.cat === p.cat && x.id !== p.id).slice(0, 4).map(productCard).join("");
+}
+
+/* ---------- Páginas informativas (esqueleto) ---------- */
+const INFO = {
+  envios: ["Política de envíos", "Plazos, costes por zona, envíos a Canarias/Baleares y seguimiento."],
+  devoluciones: ["Política de devoluciones", "30 días, cómo tramitar una devolución y reembolsos."],
+  faq: ["Preguntas frecuentes", "¿Es compatible con mi furgo? ¿Cuánto pesa plegado? ¿Funciona a 12 V?"],
+  contacto: ["Atención al cliente", "WhatsApp, email, formulario y horario."],
+  privacidad: ["Política de privacidad", "Texto legal (RGPD)."],
+  cookies: ["Política de cookies", "Texto legal y configuración."],
+  "aviso-legal": ["Aviso legal", "Datos del titular (ficticio)."],
+  nosotros: ["Nuestra historia", "Historia de la marca, valores, proceso de selección de producto, equipo e impacto ambiental."],
+  blog: ["Guías y blog", "Guías de compra, rutas, tutoriales y contenido UGC de la comunidad."],
+  fidelizacion: ["Club Nómada", "Programa de fidelización: puntos, ventajas y referidos."],
+  cuenta: ["Mi cuenta", "Acceso / registro."],
+  favoritos: ["Favoritos", "Lista de deseos."],
+  carrito: ["Carrito", "Resumen del pedido y checkout."],
+};
+function renderInfo() {
+  const [t, d] = INFO[qs.get("p")] || ["Página", "En construcción."];
+  document.title = `${t} · NOMAKIT`;
+  $("#crumbs").innerHTML = `<a href="index.html">Inicio</a> / ${t}`;
+  $("#info").innerHTML = `<h1>${t}</h1><p class="muted">Contenido previsto: ${d}</p><div class="placeholder">Página pendiente de desarrollar en la siguiente fase.</div>`;
+}
+
+/* ---------- Arranque ---------- */
+renderHeader();
+renderFooter();
+const page = document.body.dataset.page;
+({ home: renderHome, categoria: renderCategory, producto: renderProduct, info: renderInfo }[page] || (() => {}))();
