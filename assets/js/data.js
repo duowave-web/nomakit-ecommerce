@@ -124,36 +124,39 @@ const FILTERS = {
   color: { name: "Color", options: ["Arena", "Verde bosque", "Negro", "Gris"] },
 };
 
+/* Colores disponibles (variantes). Clave = color, valor = muestra hex. */
+const COLORS = { "Verde bosque": "#2f4a3a", "Arena": "#d8c3a1", "Negro": "#222", "Gris": "#9a9a95", "Terracota": "#c4622d", "Plata": "#c9ccce" };
+
 const SORTS = ["Relevancia", "Más vendidos", "Novedades", "Precio: de menor a mayor", "Precio: de mayor a menor", "Mejor valorados"];
 
 /* Productos de ejemplo (placeholder) para visualizar las PLP. */
 const PRODUCTS = [
   // Mobiliario
-  { id: 1, img: "assets/img/productos/p1", cat: "mobiliario", sub: "mesas", name: "Mesa enrollable de aluminio 70 cm", price: 59.9, rating: 4.7, reviews: 128, tags: ["Top Seller"] },
+  { id: 1, img: "assets/img/productos/p1", cat: "mobiliario", sub: "mesas", name: "Mesa enrollable de aluminio 70 cm", price: 59.9, rating: 4.7, reviews: 128, colors: ["Plata","Negro"], tags: ["Top Seller"] },
   { id: 2, cat: "mobiliario", sub: "mesas", name: "Mesa abatible de pared para furgo", price: 89, rating: 4.5, reviews: 41, tags: [] },
-  { id: 3, img: "assets/img/productos/p3", cat: "mobiliario", sub: "sillas", name: "Silla ultraligera 900 g", price: 49.9, rating: 4.8, reviews: 212, tags: ["Top Seller"] },
-  { id: 4, img: "assets/img/productos/p4", cat: "mobiliario", sub: "sillas", name: "Taburete telescópico apilable", price: 24.9, rating: 4.3, reviews: 66, tags: ["Nuevo"] },
+  { id: 3, img: "assets/img/productos/p3", cat: "mobiliario", sub: "sillas", name: "Silla ultraligera 900 g", price: 49.9, rating: 4.8, reviews: 212, colors: ["Verde bosque","Arena","Negro"], tags: ["Top Seller"] },
+  { id: 4, img: "assets/img/productos/p4", cat: "mobiliario", sub: "sillas", name: "Taburete telescópico apilable", price: 24.9, rating: 4.3, reviews: 66, colors: ["Verde bosque","Arena","Gris"], tags: ["Nuevo"] },
   { id: 5, cat: "mobiliario", sub: "camas", name: "Colchón plegable 3 piezas 190×120", price: 149, oldPrice: 179, rating: 4.6, reviews: 93, tags: ["Oferta"] },
-  { id: 6, cat: "mobiliario", sub: "toldos", name: "Toldo lateral magnético 2,5 m", price: 129, rating: 4.4, reviews: 37, tags: ["Limited Edition"] },
+  { id: 6, cat: "mobiliario", sub: "toldos", name: "Toldo lateral magnético 2,5 m", price: 129, rating: 4.4, reviews: 37, colors: ["Arena","Gris"], tags: ["Limited Edition"] },
   // Ducha e higiene
-  { id: 7, img: "assets/img/productos/p7", cat: "ducha-higiene", sub: "duchas", name: "Ducha portátil recargable USB", price: 39.9, rating: 4.6, reviews: 301, tags: ["Top Seller"] },
+  { id: 7, img: "assets/img/productos/p7", cat: "ducha-higiene", sub: "duchas", name: "Ducha portátil recargable USB", price: 39.9, rating: 4.6, reviews: 301, colors: ["Verde bosque","Negro"], tags: ["Top Seller"] },
   { id: 8, cat: "ducha-higiene", sub: "duchas", name: "Ducha solar plegable 20 L", price: 22.5, rating: 4.2, reviews: 88, tags: [] },
   { id: 9, cat: "ducha-higiene", sub: "agua", name: "Bidón plegable 15 L con grifo", price: 18.9, rating: 4.5, reviews: 140, tags: [] },
   { id: 10, img: "assets/img/productos/p10", cat: "ducha-higiene", sub: "inodoros", name: "Inodoro portátil compacto 10 L", price: 79, rating: 4.3, reviews: 54, tags: ["Nuevo"] },
   { id: 11, cat: "ducha-higiene", sub: "tiendas-ducha", name: "Tienda ducha pop-up 2 m", price: 54.9, oldPrice: 64.9, rating: 4.4, reviews: 72, tags: ["Oferta"] },
-  { id: 12, cat: "ducha-higiene", sub: "aseo", name: "Pack 3 toallas microfibra secado rápido", price: 29.9, rating: 4.7, reviews: 119, tags: [] },
+  { id: 12, cat: "ducha-higiene", sub: "aseo", name: "Pack 3 toallas microfibra secado rápido", price: 29.9, rating: 4.7, reviews: 119, colors: ["Terracota","Verde bosque","Arena"], tags: [] },
   // Cocina
   { id: 13, img: "assets/img/productos/p13", cat: "cocina", sub: "menaje", name: "Set ollas apilables 4 piezas", price: 69, rating: 4.8, reviews: 176, tags: ["Top Seller"] },
-  { id: 14, cat: "cocina", sub: "menaje", name: "Kit vajilla de silicona plegable", price: 34.9, rating: 4.5, reviews: 98, tags: [] },
+  { id: 14, cat: "cocina", sub: "menaje", name: "Kit vajilla de silicona plegable", price: 34.9, rating: 4.5, reviews: 98, colors: ["Verde bosque","Terracota","Arena"], tags: [] },
   { id: 15, img: "assets/img/productos/p15", cat: "cocina", sub: "hornillos", name: "Hornillo de gas plegable 1 fuego", price: 44.9, rating: 4.6, reviews: 63, tags: ["Nuevo"] },
   { id: 16, cat: "cocina", sub: "neveras", name: "Nevera de compresor 12 V · 25 L", price: 249, rating: 4.7, reviews: 85, tags: ["Limited Edition"] },
   { id: 17, cat: "cocina", sub: "despensa", name: "Botes herméticos encajables (pack 6)", price: 27.9, rating: 4.4, reviews: 51, tags: [] },
   { id: 18, cat: "cocina", sub: "agua-potable", name: "Filtro de agua por gravedad 4 L", price: 59, rating: 4.5, reviews: 33, tags: [] },
   // Almacenamiento
-  { id: 19, cat: "almacenamiento", sub: "cajas", name: "Caja plegable apilable 30 L", price: 21.9, rating: 4.6, reviews: 207, tags: ["Top Seller"] },
+  { id: 19, cat: "almacenamiento", sub: "cajas", name: "Caja plegable apilable 30 L", price: 21.9, rating: 4.6, reviews: 207, colors: ["Verde bosque","Arena","Terracota"], tags: ["Top Seller"] },
   { id: 20, img: "assets/img/productos/p20", cat: "almacenamiento", sub: "cajas", name: "Cajón bajo cama con ruedas", price: 64.9, rating: 4.3, reviews: 29, tags: ["Nuevo"] },
-  { id: 21, cat: "almacenamiento", sub: "organizadores", name: "Organizador colgante para asiento", price: 26.9, rating: 4.5, reviews: 112, tags: [] },
-  { id: 22, cat: "almacenamiento", sub: "bolsas", name: "Set 3 bolsas estancas 5/10/20 L", price: 32.9, oldPrice: 39.9, rating: 4.7, reviews: 84, tags: ["Oferta"] },
+  { id: 21, cat: "almacenamiento", sub: "organizadores", name: "Organizador colgante para asiento", price: 26.9, rating: 4.5, reviews: 112, colors: ["Arena","Verde bosque"], tags: [] },
+  { id: 22, cat: "almacenamiento", sub: "bolsas", name: "Set 3 bolsas estancas 5/10/20 L", price: 32.9, oldPrice: 39.9, rating: 4.7, reviews: 84, colors: ["Terracota","Verde bosque","Arena"], tags: ["Oferta"] },
   { id: 23, cat: "almacenamiento", sub: "techo", name: "Cofre de techo blando 400 L", price: 139, rating: 4.2, reviews: 18, tags: [] },
   { id: 24, cat: "almacenamiento", sub: "fijaciones", name: "Ganchos magnéticos de carga 20 kg (x6)", price: 16.9, rating: 4.6, reviews: 156, tags: [] },
   // Energía

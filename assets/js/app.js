@@ -245,12 +245,24 @@ function renderProduct() {
       <div class="card__rating">★ ${p.rating.toString().replace(".", ",")} <span>(${p.reviews} opiniones)</span></div>
       <div class="pdp__price">${eur(p.price)} ${p.oldPrice ? `<s>${eur(p.oldPrice)}</s>` : ""}</div>
       <p class="pdp__short">[Descripción corta orientada a beneficios: qué problema resuelve en la furgo.]</p>
-      <div class="pdp__variants"><span>Color:</span><button class="sw sw--sand"></button><button class="sw sw--green"></button><button class="sw sw--black"></button></div>
+      ${p.colors ? `<div class="pdp__variants"><span>Color: <strong id="color-name">${p.colors[0]}</strong></span>
+        <div class="pdp__swatches">${p.colors.map((col, i) => `<button type="button" class="sw ${i === 0 ? "is-active" : ""}" style="background:${COLORS[col]}" data-color="${col}" aria-label="${col}" aria-pressed="${i === 0}"></button>`).join("")}</div></div>` : ""}
       <button class="btn btn--block">Añadir al carrito</button>
       <ul class="pdp__ship"><li>🚚 Envío 24/48 h · gratis desde 49 €</li><li>↩️ 30 días de devolución</li><li>📐 Medidas plegado: [__ × __ cm] · Peso: [__ kg]</li></ul>
       <details open><summary>Descripción y detalles</summary><p>[Descripción larga: materiales, uso, medidas abierto/plegado, compatibilidad.]</p></details>
       <details><summary>Envíos y devoluciones</summary><p>[Resumen de la política.]</p></details>
     </div>`;
+  // Selector de color: marca la variante elegida y cambia la foto si existe una para ese color
+  document.querySelectorAll(".sw").forEach((b) =>
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".sw").forEach((x) => { x.classList.remove("is-active"); x.setAttribute("aria-pressed", "false"); });
+      b.classList.add("is-active"); b.setAttribute("aria-pressed", "true");
+      $("#color-name").textContent = b.dataset.color;
+      const v = p.variantImgs && p.variantImgs[b.dataset.color];
+      const img = $(".pdp__main img");
+      if (img) img.src = (v || p.img) + ".webp";
+    })
+  );
   $("#related").innerHTML = PRODUCTS.filter((x) => x.cat === p.cat && x.id !== p.id).slice(0, 4).map(productCard).join("");
 }
 
