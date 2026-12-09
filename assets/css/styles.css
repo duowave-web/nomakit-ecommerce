@@ -110,7 +110,27 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;margin:0 0 
 .review{background:var(--white);border-radius:var(--radius);padding:18px;border:1px solid var(--line)}
 .review p{margin:.4em 0}
 .ugc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.ugc div{aspect-ratio:1;background:var(--sand-2);border-radius:10px;display:grid;place-items:center;font-size:12px;color:var(--muted)}
+.ugc figure{margin:0}
+.ugc img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.ugc figcaption{font-size:12.5px;color:var(--muted);margin-top:6px}
+.story{position:relative;min-height:440px;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.story > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(25,38,30,.85),rgba(25,38,30,.1) 70%)}
+.story__inner{position:relative;z-index:1;padding-top:40px;padding-bottom:44px}
+.story h2{font-size:clamp(26px,4vw,40px);max-width:22ch}
+.story__kicker{text-transform:uppercase;letter-spacing:.1em;font-size:12.5px;font-weight:700;color:var(--terra);margin:0 0 8px}
+.about__hero img{width:100%;max-height:440px;object-fit:cover;border-radius:var(--radius);display:block}
+.about{max-width:760px;margin:32px auto 0}
+.about h1{font-size:clamp(30px,5vw,46px)}
+.about h2{margin-top:1.4em;font-size:26px}
+.about__lead{font-size:19px;line-height:1.6}
+.about p{line-height:1.7}
+.about__values{display:grid;gap:12px}
+.about__values div{background:var(--sand);border-radius:var(--radius);padding:18px}
+.about__values strong{display:block;margin-bottom:4px}
+.about__values span{color:var(--muted);font-size:15px}
+.about__steps{padding-left:20px;line-height:1.7}
+.about__steps li{margin-bottom:8px}
 
 /* Trust + newsletter + footer */
 .trust{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:28px 16px;border-top:1px solid var(--line)}
@@ -205,7 +225,8 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;margin:0 0 
   .usp{grid-template-columns:repeat(3,1fr)}
   .trust{grid-template-columns:repeat(4,1fr)}
   .reviews{grid-template-columns:repeat(3,1fr)}
-  .ugc{grid-template-columns:repeat(6,1fr)}
+  .ugc{grid-template-columns:repeat(3,1fr)}
+  .about__values{grid-template-columns:repeat(3,1fr)}
   .newsletter__inner{grid-template-columns:1fr 1fr;align-items:center}
 }
 @media (min-width:960px){

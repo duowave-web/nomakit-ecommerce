@@ -314,10 +314,41 @@ const INFO = {
   carrito: ["Carrito", "Resumen del pedido y checkout."],
 };
 function renderInfo() {
+  if (qs.get("p") === "nosotros") return renderNosotros();
   const [t, d] = INFO[qs.get("p")] || ["Página", "En construcción."];
   document.title = `${t} · NOMAKIT`;
   $("#crumbs").innerHTML = `<a href="index.html">Inicio</a> / ${t}`;
   $("#info").innerHTML = `<h1>${t}</h1><p class="muted">Contenido previsto: ${d}</p><div class="placeholder">Página pendiente de desarrollar en la siguiente fase.</div>`;
+}
+
+/* ---------- Nuestra historia (contenido de marca) ---------- */
+function renderNosotros() {
+  document.title = "Nuestra historia · NOMAKIT";
+  $("#crumbs").innerHTML = `<a href="index.html">Inicio</a> / Nuestra historia`;
+  $("#info").innerHTML = `
+    <div class="about__hero"><img src="assets/img/historia.webp" alt="Dos amigos sentados en la parte trasera de su furgoneta mirando el mar al atardecer"></div>
+    <div class="about">
+      <p class="story__kicker">Nuestra historia</p>
+      <h1>Todo empezó con una ducha que no funcionaba</h1>
+      <p class="about__lead">El primer verano en furgo nos llevamos de todo: tres sillas que no cabían, una ducha que perdía más agua de la que echaba y cajas que acababan por el suelo en cada curva. Volvimos con una lista de lo que sí funcionaba y otra, bastante más larga, de lo que no.</p>
+      <p>Con esa lista nació NOMAKIT: una tienda con solo lo que ocupa poco, pesa poco y aguanta mucho. Cada producto lo probamos viviendo en la furgo antes de venderlo. Si no pasa la prueba de una semana en ruta, no entra en el catálogo.</p>
+      <h2>Lo que nos importa</h2>
+      <div class="about__values">
+        <div><strong>📐 Pensado al centímetro</strong><span>Indicamos medidas plegado y peso de todo, porque en una furgo cada centímetro cuenta.</span></div>
+        <div><strong>🛣️ Probado en ruta</strong><span>Nada entra en el catálogo sin haber pasado una semana de uso real en la furgo.</span></div>
+        <div><strong>🌱 Menos, pero mejor</strong><span>Productos duraderos y reparables, para comprar una vez y no cada verano.</span></div>
+      </div>
+      <h2>Cómo elegimos cada producto</h2>
+      <ol class="about__steps">
+        <li><strong>Lo detectamos:</strong> escuchamos a la comunidad. ¿Qué te falta, qué se te rompe, qué no te cabe?</li>
+        <li><strong>Lo probamos:</strong> una semana en ruta, con lluvia, arena y baches incluidos.</li>
+        <li><strong>Lo medimos:</strong> peso, medidas abierto y plegado y compatibilidad con cada modelo de furgo.</li>
+        <li><strong>Lo contamos tal cual:</strong> lo bueno y lo menos bueno, con humor y sin letra pequeña.</li>
+      </ol>
+      <h2>Impacto</h2>
+      <p>Enviamos en cajas de cartón reciclado y sin plástico, reparamos antes de sustituir y destinamos el 1&nbsp;% de cada venta a la limpieza de playas y espacios naturales donde solemos parar.</p>
+      <p class="muted" style="margin-top:28px">NOMAKIT es una marca ficticia creada para un proyecto académico.</p>
+    </div>`;
 }
 
 /* ---------- Arranque ---------- */
