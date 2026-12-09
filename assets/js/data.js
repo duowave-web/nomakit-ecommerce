@@ -16,6 +16,8 @@ const BRAND = {
 const CATEGORIES = [
   {
     slug: "mobiliario",
+    img: "assets/img/mobiliario",
+    pos: "30% 50%",
     name: "Mobiliario plegable",
     short: "Mobiliario",
     icon: "🪑",
@@ -31,6 +33,8 @@ const CATEGORIES = [
   },
   {
     slug: "ducha-higiene",
+    img: "assets/img/ducha-higiene",
+    pos: "50% 40%",
     name: "Ducha e higiene",
     short: "Ducha",
     icon: "🚿",
@@ -47,6 +51,8 @@ const CATEGORIES = [
   },
   {
     slug: "cocina",
+    img: "assets/img/cocina",
+    pos: "40% 50%",
     name: "Cocina compacta",
     short: "Cocina",
     icon: "🍳",
@@ -63,6 +69,8 @@ const CATEGORIES = [
   },
   {
     slug: "almacenamiento",
+    img: "assets/img/almacenamiento",
+    pos: "30% 60%",
     name: "Almacenamiento y orden",
     short: "Almacenamiento",
     icon: "📦",
@@ -79,6 +87,8 @@ const CATEGORIES = [
   },
   {
     slug: "energia-luz",
+    img: "assets/img/energia-luz",
+    pos: "40% 60%",
     name: "Energía e iluminación",
     short: "Energía",
     icon: "🔋",

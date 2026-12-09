@@ -15,6 +15,7 @@ function renderHeader() {
   const megaCols = CATEGORIES.map(
     (c) => `
     <div class="mega__col">
+      <a class="mega__img" href="categoria.html?c=${c.slug}" tabindex="-1"><img src="${c.img}-sm.webp" alt="" loading="lazy" style="object-position:${c.pos}"></a>
       <a class="mega__head" href="categoria.html?c=${c.slug}">${c.icon} ${c.name}</a>
       <ul>${c.subs.map((s) => `<li><a href="categoria.html?c=${c.slug}&s=${s.slug}">${s.name}</a></li>`).join("")}</ul>
       <a class="mega__all" href="categoria.html?c=${c.slug}">Ver todo →</a>
@@ -146,9 +147,8 @@ function renderHome() {
   $("#home-cats").innerHTML = CATEGORIES.map(
     (c) => `
     <a class="cat-tile" href="categoria.html?c=${c.slug}">
-      <span class="cat-tile__icon">${c.icon}</span>
-      <strong>${c.name}</strong>
-      <span>${c.subs.length} subcategorías</span>
+      <img src="${c.img}-sm.webp" srcset="${c.img}-sm.webp 450w, ${c.img}.webp 900w" sizes="(min-width:960px) 230px, 50vw" alt="${c.name} para furgoneta camper" loading="lazy" style="object-position:${c.pos}">
+      <div class="cat-tile__txt"><strong>${c.name}</strong><span>${c.subs.length} subcategorías</span></div>
     </a>`
   ).join("");
   $("#home-top").innerHTML = PRODUCTS.filter((p) => p.tags.includes("Top Seller")).slice(0, 4).map(productCard).join("");
@@ -173,10 +173,13 @@ function renderCategory() {
     document.title = `${title} · NOMAKIT`;
 
     // Subcategorías como contenido principal (arriba del todo)
+    const banner = $("#plp-banner");
+    banner.innerHTML = `<img src="${c.img}.webp" alt="${c.name} en una furgoneta camper" style="object-position:${c.pos}">`;
+    banner.hidden = false;
     $("#subcats").innerHTML = c.subs
       .map(
         (s) => `<a class="chip ${s.slug === sub ? "is-current" : ""}" href="categoria.html?c=${c.slug}&s=${s.slug}">
-          <span class="chip__thumb">${c.icon}</span>${s.name}</a>`
+          <img class="chip__thumb" src="${c.img}-sm.webp" alt="" style="object-position:${c.pos}">${s.name}</a>`
       )
       .join("");
   } else if (col) {
@@ -185,14 +188,14 @@ function renderCategory() {
     list = PRODUCTS.filter((p) => p.tags.includes(col.tag) || (col.slug === "kits" && p.cat === "kits") || (col.slug === "ofertas" && p.oldPrice));
     filterKeys = ["precio", "peso", "compatibilidad"];
     crumbs = [col.name];
-    $("#subcats").innerHTML = CATEGORIES.map((k) => `<a class="chip" href="categoria.html?c=${k.slug}"><span class="chip__thumb">${k.icon}</span>${k.name}</a>`).join("");
+    $("#subcats").innerHTML = CATEGORIES.map((k) => `<a class="chip" href="categoria.html?c=${k.slug}"><img class="chip__thumb" src="${k.img}-sm.webp" alt="" style="object-position:${k.pos}">${k.name}</a>`).join("");
   } else {
     title = q ? `Resultados para “${qs.get("q")}”` : "Todos los productos";
     intro = q ? "Resultados del buscador (demo)." : "Todo el catálogo NOMAKIT.";
     list = PRODUCTS.filter((p) => !q || p.name.toLowerCase().includes(q));
     filterKeys = ["precio", "peso", "compatibilidad"];
     crumbs = [title];
-    $("#subcats").innerHTML = CATEGORIES.map((k) => `<a class="chip" href="categoria.html?c=${k.slug}"><span class="chip__thumb">${k.icon}</span>${k.name}</a>`).join("");
+    $("#subcats").innerHTML = CATEGORIES.map((k) => `<a class="chip" href="categoria.html?c=${k.slug}"><img class="chip__thumb" src="${k.img}-sm.webp" alt="" style="object-position:${k.pos}">${k.name}</a>`).join("");
   }
 
   $("#crumbs").innerHTML = `<a href="index.html">Inicio</a> / ${crumbs.join(" / ")}`;
