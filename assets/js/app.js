@@ -12,19 +12,27 @@ const tagClass = (t) => "tag tag--" + t.toLowerCase().replace(/\s+/g, "-");
 /* ---------- Cabecera + mega menú ---------- */
 function renderHeader() {
   const currentCat = qs.get("c");
-  const megaCols = CATEGORIES.map(
-    (c) => `
-    <div class="mega__col">
-      <a class="mega__img" href="categoria.html?c=${c.slug}" tabindex="-1"><img src="${c.img}-sm.webp" alt="" loading="lazy" style="object-position:${c.pos}"></a>
-      <a class="mega__head" href="categoria.html?c=${c.slug}">${c.icon} ${c.name}</a>
-      <ul>${c.subs.map((s) => `<li><a href="categoria.html?c=${c.slug}&s=${s.slug}">${s.name}</a></li>`).join("")}</ul>
-      <a class="mega__all" href="categoria.html?c=${c.slug}">Ver todo →</a>
-    </div>`
-  ).join("");
-
-  const navItems = CATEGORIES.map(
-    (c) => `<li><a class="${c.slug === currentCat ? "is-current" : ""}" href="categoria.html?c=${c.slug}">${c.short}</a></li>`
-  ).join("");
+  // Un desplegable por categoría: subcategorías + foto + productos destacados de esa categoría
+  const navItems = CATEGORIES.map((c) => {
+    const top = PRODUCTS.filter((p) => p.cat === c.slug && p.img).slice(0, 2);
+    const feat = (top.length ? top : PRODUCTS.filter((p) => p.cat === c.slug).slice(0, 2))
+      .map((p) => `<a class="mega__prod" href="producto.html?id=${p.id}">
+          ${p.img ? `<img src="${p.img}-sm.webp" alt="" loading="lazy">` : `<span>${c.icon}</span>`}
+          <span><strong>${p.name}</strong><em>${eur(p.price)}</em></span></a>`).join("");
+    return `
+    <li class="has-mega">
+      <a class="${c.slug === currentCat ? "is-current" : ""}" href="categoria.html?c=${c.slug}">${c.short}</a>
+      <div class="mega"><div class="container mega__grid">
+        <div class="mega__subs">
+          <a class="mega__head" href="categoria.html?c=${c.slug}">${c.name}</a>
+          <ul>${c.subs.map((s) => `<li><a href="categoria.html?c=${c.slug}&s=${s.slug}">${s.name}</a></li>`).join("")}</ul>
+          <a class="mega__all" href="categoria.html?c=${c.slug}">Ver todo ${c.short.toLowerCase()} →</a>
+        </div>
+        <div class="mega__feat"><p class="mega__label">Destacados</p>${feat}</div>
+        <a class="mega__img" href="categoria.html?c=${c.slug}"><img src="${c.img}-sm.webp" alt="" loading="lazy" style="object-position:${c.pos}"><span>${c.desc}</span></a>
+      </div></div>
+    </li>`;
+  }).join("");
 
   const drawerCats = CATEGORIES.map(
     (c) => `
@@ -53,10 +61,8 @@ function renderHeader() {
     </div>
     <nav class="mainnav" aria-label="Categorías">
       <ul class="container mainnav__list">
-        <li class="has-mega"><a href="#" class="mainnav__shop">Tienda ▾</a>
-          <div class="mega"><div class="container mega__grid">${megaCols}</div></div>
-        </li>
         ${navItems}
+        <li><a class="${qs.get("col") === "novedades" ? "is-current" : ""}" href="categoria.html?col=novedades">Novedades</a></li>
         <li><a class="mainnav__accent ${qs.get("col") === "kits" ? "is-current" : ""}" href="categoria.html?col=kits">Kits</a></li>
         <li><a class="mainnav__sale ${qs.get("col") === "ofertas" ? "is-current" : ""}" href="categoria.html?col=ofertas">Ofertas</a></li>
         <li class="mainnav__right"><a href="info.html?p=blog">Guías y blog</a></li>
@@ -83,12 +89,18 @@ function renderHeader() {
   $("#close-drawer").onclick = () => drawer.classList.remove("is-open");
   drawer.onclick = (e) => e.target === drawer && drawer.classList.remove("is-open");
 
-  // Mega menú con retardo de 300 ms (evita parpadeos al pasar el ratón)
-  const li = $(".has-mega");
+  // Desplegables con retardo (evita parpadeos al pasar el ratón de un menú a otro)
   let t;
-  li.addEventListener("mouseenter", () => { clearTimeout(t); t = setTimeout(() => li.classList.add("is-open"), 150); });
-  li.addEventListener("mouseleave", () => { clearTimeout(t); t = setTimeout(() => li.classList.remove("is-open"), 300); });
-  $(".mainnav__shop").addEventListener("click", (e) => { e.preventDefault(); li.classList.toggle("is-open"); });
+  const items = document.querySelectorAll(".has-mega");
+  const closeAll = () => items.forEach((x) => x.classList.remove("is-open"));
+  items.forEach((li) => {
+    li.addEventListener("mouseenter", () => {
+      clearTimeout(t);
+      const anyOpen = [...items].some((x) => x.classList.contains("is-open"));
+      t = setTimeout(() => { closeAll(); li.classList.add("is-open"); }, anyOpen ? 80 : 200);
+    });
+    li.addEventListener("mouseleave", () => { clearTimeout(t); t = setTimeout(closeAll, 300); });
+  });
 }
 
 /* ---------- Footer completo ---------- */
