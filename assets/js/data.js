@@ -107,7 +107,7 @@ const CATEGORIES = [
 /* Entradas transversales (no son categorías de producto, son "colecciones"). */
 const COLLECTIONS = [
   { slug: "novedades", name: "Novedades", tag: "Nuevo" },
-  { slug: "mas-vendidos", name: "Más vendidos", tag: "Top Seller" },
+  { slug: "mas-vendidos", name: "Top Sellers", tag: "Top Seller" },
   { slug: "kits", name: "Kits ahorro", tag: "Kit" },
   { slug: "ofertas", name: "Ofertas", tag: "Oferta" },
 ];

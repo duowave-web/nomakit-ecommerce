@@ -34,6 +34,22 @@ function renderHeader() {
     </li>`;
   }).join("");
 
+  // Desplegable de Top Sellers: los productos más vendidos con foto
+  const tops = PRODUCTS.filter((p) => p.tags.includes("Top Seller")).sort((a, b) => b.reviews - a.reviews);
+  const topItem = `
+    <li class="has-mega">
+      <a class="mainnav__top ${qs.get("col") === "mas-vendidos" ? "is-current" : ""}" href="categoria.html?col=mas-vendidos">★ Top Sellers</a>
+      <div class="mega"><div class="container">
+        <div class="mega__tophead"><span class="mega__head">Lo que más se llevan a la ruta</span><a class="mega__all" href="categoria.html?col=mas-vendidos">Ver todos los Top Sellers →</a></div>
+        <div class="mega__tops">${tops.slice(0, 5).map((p, i) => `
+          <a class="mega__topcard" href="producto.html?id=${p.id}">
+            <span class="mega__rank">${i + 1}</span>
+            ${p.img ? `<img src="${p.img}-sm.webp" alt="" loading="lazy">` : `<span class="mega__noimg">${catBySlug(p.cat).icon}</span>`}
+            <strong>${p.name}</strong><em>★ ${p.rating.toString().replace(".", ",")} · ${eur(p.price)}</em>
+          </a>`).join("")}</div>
+      </div></div>
+    </li>`;
+
   const drawerCats = CATEGORIES.map(
     (c) => `
     <details class="drawer__cat" ${c.slug === currentCat ? "open" : ""}>
@@ -62,6 +78,7 @@ function renderHeader() {
     <nav class="mainnav" aria-label="Categorías">
       <ul class="container mainnav__list">
         ${navItems}
+        ${topItem}
         <li><a class="${qs.get("col") === "novedades" ? "is-current" : ""}" href="categoria.html?col=novedades">Novedades</a></li>
         <li><a class="mainnav__accent ${qs.get("col") === "kits" ? "is-current" : ""}" href="categoria.html?col=kits">Kits</a></li>
         <li><a class="mainnav__sale ${qs.get("col") === "ofertas" ? "is-current" : ""}" href="categoria.html?col=ofertas">Ofertas</a></li>
@@ -73,10 +90,11 @@ function renderHeader() {
   <div class="drawer" id="drawer" aria-hidden="true">
     <div class="drawer__panel">
       <div class="drawer__top"><a class="logo" href="index.html">NOMA<span>KIT</span></a><button class="icon-btn" id="close-drawer" aria-label="Cerrar">✕</button></div>
+      <a class="drawer__link drawer__top" href="categoria.html?col=mas-vendidos">★ Top Sellers</a>
       <p class="drawer__label">Categorías</p>
       ${drawerCats}
       <p class="drawer__label">Colecciones</p>
-      ${COLLECTIONS.map((c) => `<a class="drawer__link" href="categoria.html?col=${c.slug}">${c.name}</a>`).join("")}
+      ${COLLECTIONS.filter((c) => c.slug !== "mas-vendidos").map((c) => `<a class="drawer__link" href="categoria.html?col=${c.slug}">${c.name}</a>`).join("")}
       <p class="drawer__label">Más</p>
       <a class="drawer__link" href="info.html?p=nosotros">Nuestra historia</a>
       <a class="drawer__link" href="info.html?p=blog">Guías y blog</a>
